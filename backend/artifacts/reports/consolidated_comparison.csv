@@ -1,0 +1,18 @@
+Metric,FP32,FP16,INT8
+Accuracy (%),92.46691550729555,92.46691550729555,92.46691550729555
+Macro precision (%),92.75829230444064,92.75829230444064,92.75784587815589
+Macro recall (%),92.50585551760744,92.50585551760744,92.49081199355999
+Macro F1-score (%),92.52587689019089,92.52587689019089,92.51734421090826
+Model storage size (KB),726.7734375,365.78515625,195.9375
+Input tensor memory (bytes),2244,2244,561
+Output tensor memory (bytes),24,24,6
+Estimated peak live runtime tensor memory (KB),3.203125,727.484375,0.8125
+Batch-1 median latency per sample (ms),0.027502,0.027146,0.0361295
+Batch-8 median latency per sample (ms),0.009422625,0.009412750000000001,0.0111505625
+Batch-16 median latency per sample (ms),0.007027375000000001,0.0071833750000000005,0.00963775
+Batch-32 median latency per sample (ms),0.007006046875,0.006883796875000001,0.008330984375
+Batch-64 median latency per sample (ms),0.006326773437500001,0.006214984375,0.0079290234375
+Best batch throughput (samples/s),137240.4657480365,159008.7296413701,124291.28478250335
+Streaming mean latency (ms),0.03168323130867549,0.030754900689967196,0.04550305564981337
+Streaming p95 latency (ms),0.04564,0.041548,0.077842
+Deployment compatibility (static),Suitable with additional implementation considerations,Potential compatibility limitations,Suitable based on static inspection

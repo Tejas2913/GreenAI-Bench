@@ -1,0 +1,45 @@
+GreenAI Bench: updated research summary (TinyML extension)
+============================================================
+
+T1. Which precision format provides the best storage efficiency?
+    INT8, at 195.9 KB.
+
+T2. Which model has the lowest measured batch-1 latency?
+    Lowest batch-1 median: FP16. The baseline benchmark (Section 12) gave FP16. Both are host-CPU results.
+
+T3. How does batch size affect inference performance?
+    Median amortised latency per sample, batch 1 -> 64: FP32 0.0275 -> 0.0063 ms, FP16 0.0271 -> 0.0062 ms, INT8 0.0361 -> 0.0079 ms. Throughput at batch 64 relative to batch 1: FP32 4.40x, FP16 4.52x, INT8 5.27x. Lowest batch-1 median: FP16. Largest relative benefit from batching: INT8. Batch 1 matters most for TinyML because a device normally classifies each window as it arrives; waiting to fill a batch delays the response and needs more RAM. High batch throughput is not low single-window latency.
+
+T4. What are the memory requirements of the three models?
+    Least storage: INT8 (195.9 KB file). File sizes relative to FP32: FP32 100.0%, FP16 50.3%, INT8 27.0%. Estimated peak live runtime tensor memory: FP32 3.20 KB, FP16 727.48 KB, INT8 0.81 KB. Lowest: INT8. FP16 creates 724.3 KB of dequantized weight copies at run time in the unmodified graph, so its smaller file need not mean less RAM. Flash/storage holds the model file; RAM holds changing tensors. File size is not RAM usage. Real arena requirements must be measured on the target. The memory estimate includes dequantized weight copies; it is not a microcontroller RAM or TensorFlow Lite Micro arena measurement and excludes scratch buffers and runtime overhead.
+
+T5. Which model appears most suitable for TinyML deployment based on static analysis?
+    **FP32: Suitable with additional implementation considerations.** float arithmetic is slow on microcontrollers without an FPU; 6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file; needs at least 727 KB of storage for the model, plus runtime code; the 561-feature extraction pipeline is not part of the model. **FP16: Potential compatibility limitations.** float16 constants need a DEQUANTIZE kernel that accepts float16; 6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file; needs at least 366 KB of storage for the model, plus runtime code; the 561-feature extraction pipeline is not part of the model. **INT8: Suitable based on static inspection.** 6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file; needs at least 196 KB of storage for the model, plus runtime code; the 561-feature extraction pipeline is not part of the model. INT8 is the first candidate to try on hardware, subject to that validation.
+
+T6. How does sequential inference behave?
+    Lowest median sequential latency: FP32 (0.0282 ms). Variability (p95 / median): FP32 1.62x, FP16 1.47x, INT8 1.92x. Largest single latency: FP32 2.849 ms, FP16 0.612 ms, INT8 1.065 ms. Spikes on a shared virtual machine can come from the operating system rather than the model. Windows slower than the 1280 ms window period: FP32 0, FP16 0, INT8 0. This speaks only to software-level inference on this host; it excludes sensing and feature extraction and says nothing about microcontroller latency.
+
+T7. What are the trade-offs between accuracy, memory and latency?
+    Pareto-optimal for accuracy and size: INT8. For accuracy and batch-1 latency: FP16. Accuracy differences range over 0.000 pp; McNemar results in Section 15 show whether they exceed chance. The smallest model is not automatically the best: the choice also depends on RAM, latency on the target processor and operator support. Latency differences that are small relative to run-to-run variation should not decide the choice.
+
+T8. What limitations remain before microcontroller deployment?
+    Nothing was run on a microcontroller. Still needed: build with TensorFlow Lite Micro and register the required kernels, measure the real arena size, Flash use and latency on the target, implement and validate the 561-feature extraction on-device, check accuracy on live sensor data, and measure energy with a calibrated power setup. Accuracy comes from one training seed and 9 test subjects.
+
+T9. How does this relate to TinyML and SDG 13?
+    The notebook reports software-level resource efficiency (storage, estimated tensor memory, host latency) and static deployment feasibility alongside accuracy. This supports resource-aware model selection, which is relevant to SDG 13 as a practice. No energy, power, battery or carbon quantity was measured, a smaller model is not shown to use less energy, and no emission reduction is claimed.
+
+Conclusion:
+**What was measured:** test accuracy, macro precision, recall and F1, model file size, and inference latency and throughput on a host CPU.
+
+**What was computed or estimated:** tensor memory from shapes and types, estimated peak live runtime tensor memory, and static compatibility classes.
+
+**What was not measured:** microcontroller RAM, Flash or latency; energy, power, battery life; carbon emissions.
+
+In this run, INT8 changed accuracy by +0.000 pp relative to FP32 with a file 73.0% smaller. Pareto-optimal for accuracy and size: INT8. For accuracy and batch-1 latency: FP16. Accuracy differences range over 0.000 pp; McNemar results in Section 15 show whether they exceed chance. The smallest model is not automatically the best: the choice also depends on RAM, latency on the target processor and operator support. Latency differences that are small relative to run-to-run variation should not decide the choice.
+
+**Experiment status**
+
+- memory: completed
+- deployment: completed
+- batch: completed
+- streaming: completed

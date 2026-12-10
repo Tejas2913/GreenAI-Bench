@@ -1,0 +1,10 @@
+Metric,FP32,FP16,INT8
+Accuracy,92.4669%,92.4669%,92.4669%
+Macro precision,92.7583%,92.7583%,92.7578%
+Macro recall,92.5059%,92.5059%,92.4908%
+Macro F1,92.5259%,92.5259%,92.5173%
+Model size,726.8 KB,365.8 KB,195.9 KB
+Median batch-1 latency,0.0275 ms,0.0271 ms,0.0361 ms
+Batch-1 throughput,"137,240 sps","159,009 sps","124,291 sps"
+Est. runtime tensor memory,3.20 KB (est.),727.48 KB (est.),0.81 KB (est.)
+Prediction agreement w/ FP32,reference,100.00%,99.73%

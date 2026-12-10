@@ -1,0 +1,51 @@
+model,index,name,role,shape,dtype,bytes
+FP32,0,serving_default_features:0,input,"[1, 561]",float32,2244
+FP32,1,har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd,constant,[64],float32,256
+FP32,2,har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd,constant,[128],float32,512
+FP32,3,har_mlp_1/activity_1/BiasAdd,constant,[6],float32,24
+FP32,4,har_mlp_1/activity_1/MatMul,constant,"[6, 64]",float32,1536
+FP32,5,har_mlp_1/dense_2_1/MatMul,constant,"[64, 128]",float32,32768
+FP32,6,har_mlp_1/dense_1_2/MatMul,constant,"[128, 256]",float32,131072
+FP32,7,har_mlp_1/dense_1/MatMul,constant,"[256, 561]",float32,574464
+FP32,8,har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd,constant,[256],float32,1024
+FP32,9,har_mlp_1/dense_1/MatMul;har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd,intermediate,"[1, 256]",float32,1024
+FP32,10,har_mlp_1/dense_1_2/MatMul;har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd,intermediate,"[1, 128]",float32,512
+FP32,11,har_mlp_1/dense_2_1/MatMul;har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd,intermediate,"[1, 64]",float32,256
+FP32,12,har_mlp_1/activity_1/MatMul;har_mlp_1/activity_1/BiasAdd,intermediate,"[1, 6]",float32,24
+FP32,13,StatefulPartitionedCall_1:0,output,"[1, 6]",float32,24
+FP16,0,serving_default_features:0,input,"[1, 561]",float32,2244
+FP16,1,har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd,constant,[256],float16,512
+FP16,2,har_mlp_1/dense_1/MatMul,constant,"[256, 561]",float16,287232
+FP16,3,har_mlp_1/dense_1_2/MatMul,constant,"[128, 256]",float16,65536
+FP16,4,har_mlp_1/dense_2_1/MatMul,constant,"[64, 128]",float16,16384
+FP16,5,har_mlp_1/activity_1/MatMul,constant,"[6, 64]",float16,768
+FP16,6,har_mlp_1/activity_1/BiasAdd,constant,[6],float16,12
+FP16,7,har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd,constant,[128],float16,256
+FP16,8,har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd,constant,[64],float16,128
+FP16,9,har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd1,dequantized weight copy,[64],float32,256
+FP16,10,har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd1,dequantized weight copy,[128],float32,512
+FP16,11,har_mlp_1/activity_1/BiasAdd1,dequantized weight copy,[6],float32,24
+FP16,12,har_mlp_1/activity_1/MatMul1,dequantized weight copy,"[6, 64]",float32,1536
+FP16,13,har_mlp_1/dense_2_1/MatMul1,dequantized weight copy,"[64, 128]",float32,32768
+FP16,14,har_mlp_1/dense_1_2/MatMul1,dequantized weight copy,"[128, 256]",float32,131072
+FP16,15,har_mlp_1/dense_1/MatMul1,dequantized weight copy,"[256, 561]",float32,574464
+FP16,16,har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd1,dequantized weight copy,[256],float32,1024
+FP16,17,har_mlp_1/dense_1/MatMul;har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd,intermediate,"[1, 256]",float32,1024
+FP16,18,har_mlp_1/dense_1_2/MatMul;har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd,intermediate,"[1, 128]",float32,512
+FP16,19,har_mlp_1/dense_2_1/MatMul;har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd,intermediate,"[1, 64]",float32,256
+FP16,20,har_mlp_1/activity_1/MatMul;har_mlp_1/activity_1/BiasAdd,intermediate,"[1, 6]",float32,24
+FP16,21,StatefulPartitionedCall_1:0,output,"[1, 6]",float32,24
+INT8,0,serving_default_features:0,input,"[1, 561]",int8,561
+INT8,1,har_mlp_1/activity_1/BiasAdd,constant,[6],int32,24
+INT8,2,har_mlp_1/activity_1/MatMul,constant,"[6, 64]",int8,384
+INT8,3,har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd,constant,[64],int32,256
+INT8,4,har_mlp_1/dense_2_1/MatMul,constant,"[64, 128]",int8,8192
+INT8,5,har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd,constant,[128],int32,512
+INT8,6,har_mlp_1/dense_1_2/MatMul,constant,"[128, 256]",int8,32768
+INT8,7,har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd,constant,[256],int32,1024
+INT8,8,har_mlp_1/dense_1/MatMul,constant,"[256, 561]",int8,143616
+INT8,9,har_mlp_1/dense_1/MatMul;har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd,intermediate,"[1, 256]",int8,256
+INT8,10,har_mlp_1/dense_1_2/MatMul;har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd,intermediate,"[1, 128]",int8,128
+INT8,11,har_mlp_1/dense_2_1/MatMul;har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd,intermediate,"[1, 64]",int8,64
+INT8,12,har_mlp_1/activity_1/MatMul;har_mlp_1/activity_1/BiasAdd,intermediate,"[1, 6]",int8,6
+INT8,13,StatefulPartitionedCall_1:0,output,"[1, 6]",int8,6

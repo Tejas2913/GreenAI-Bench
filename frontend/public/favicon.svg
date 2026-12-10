@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065f46" />
+      <stop offset="100%" stop-color="#022c22" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="18" y1="45" x2="46" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#6ee7b7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded microchip container -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)" stroke="#10b981" stroke-opacity="0.5" stroke-width="2" />
+
+  <!-- Subtle microchip trace frame & pins -->
+  <rect x="10" y="10" width="44" height="44" rx="9" stroke="#34d399" stroke-opacity="0.28" stroke-width="1.8" />
+  <g stroke="#34d399" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round">
+    <line x1="25" y1="6" x2="25" y2="10" />
+    <line x1="39" y1="6" x2="39" y2="10" />
+    <line x1="25" y1="54" x2="25" y2="58" />
+    <line x1="39" y1="54" x2="39" y2="58" />
+    <line x1="6" y1="25" x2="10" y2="25" />
+    <line x1="6" y1="39" x2="10" y2="39" />
+    <line x1="54" y1="25" x2="58" y2="25" />
+    <line x1="54" y1="39" x2="58" y2="39" />
+  </g>
+
+  <!-- Leaf silhouette -->
+  <path
+    d="M18 45C17 28 28 17 46 17C46 35 35 46 18 45Z"
+    fill="url(#leafGrad)"
+  />
+
+  <!-- Neural network / circuit midrib inside the leaf -->
+  <g stroke="#022c22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 48L32 31L39 24" />
+    <path d="M26.5 36.5L26.5 27.5" />
+    <path d="M31.5 31.5L39 33.5" />
+  </g>
+
+  <!-- Neural nodes -->
+  <circle cx="39" cy="24" r="2.7" fill="#ecfdf5" stroke="#022c22" stroke-width="1.5" />
+  <circle cx="26.5" cy="27.5" r="2.4" fill="#ecfdf5" stroke="#022c22" stroke-width="1.5" />
+  <circle cx="39" cy="33.5" r="2.4" fill="#ecfdf5" stroke="#022c22" stroke-width="1.5" />
+</svg>

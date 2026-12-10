@@ -1,0 +1,75 @@
+GreenAI Bench: How Much Accuracy Does Saving Energy Cost?
+============================================================
+Environment:
+  python: 3.13.18
+  tensorflow: 2.21.0
+  keras: 3.13.2
+  numpy: 2.4.6
+  scikit-learn: 1.6.1
+  platform: Linux-6.6.159+-x86_64-with-glibc2.39
+  cpu: Intel(R) Xeon(R) CPU @ 2.20GHz
+  logical_cpus: 2
+  seed: 42
+
+Data: fit=5952, validation=1400, test=2947 windows
+Best epoch: 1 of 6 run
+
+Final comparison:
+                                                       FP32           FP16           INT8
+Metric                                                                                   
+Accuracy (%)                                      92.466916      92.466916      92.466916
+Precision, macro (%)                              92.758292      92.758292      92.757846
+Recall, macro (%)                                 92.505856      92.505856      92.490812
+F1-score, macro (%)                               92.525877      92.525877      92.517344
+Accuracy difference vs FP32 (pp)                        0.0            0.0            0.0
+Model size (KB)                                  726.773438     365.785156       195.9375
+Model size (MB)                                     0.70974       0.357212       0.191345
+Size reduction (%)                                      0.0      49.669988      73.040085
+Average latency (ms)                                0.03894       0.034609       0.053038
+Median latency (ms)                                0.032604       0.032067       0.043762
+Latency std (ms)                                    0.01739       0.019623       0.059442
+Speedup vs FP32 (median)                                1.0       1.016731       0.745019
+Batch throughput (samples/s)                  139728.612735  140854.587436  114851.235348
+Batch speedup vs FP32                                   1.0       1.008058       0.821959
+Accuracy loss per 10% storage reduction (pp)            NaN           -0.0           -0.0
+Energy consumption (mJ/inference)              Not measured   Not measured   Not measured
+
+Findings:
+1. Which model has the highest accuracy?
+   FP32, FP16, INT8, with 92.47% on the official test set. The gap between the best and worst variant is 0.000 pp; see question 4 for whether the differences from FP32 exceed chance.
+
+2. Which model has the smallest size?
+   INT8, at 195.9 KB. Relative to FP32 (726.8 KB), FP16 is 49.7% smaller and INT8 is 73.0% smaller.
+
+3. Which model has the fastest inference?
+   Lowest median single-sample latency: FP16 (0.0321 ms). Highest batch throughput: FP16 (140,855 samples/s). FP16 is not clearly different from FP32 (1.02x; the round-to-round ranges overlap). INT8 is not clearly different from FP32 (0.75x; the round-to-round ranges overlap). Timing the interpreter call alone (without NumPy quantize/dequantize overhead), the medians are FP32 0.0218 ms, FP16 0.0217 ms, INT8 0.0113 ms. These rankings apply to this CPU only.
+
+4. How much accuracy is lost through quantization?
+   FP16 has the same accuracy as FP32; 0 of 2947 predictions differ (McNemar p = 1, not statistically detectable at the 5% level). INT8 has the same accuracy as FP32; 8 of 2947 predictions differ (McNemar p = 1, not statistically detectable at the 5% level). The largest per-class recall drop for INT8 is 0.48 pp (WALKING_DOWNSTAIRS).
+
+5. Is INT8 suitable for resource-constrained devices?
+   INT8 meets the project threshold of at most 1.0 pp accuracy loss (observed loss: 0.000 pp; negative means a gain). Its file is 195.9 KB and it uses integer tensors only, which suits devices without a floating-point unit. It is a promising candidate, but RAM use, latency and energy still have to be tested on the target device. Feature extraction (computing the 561 features) also costs resources and is not included here.
+
+6. Does FP16 provide meaningful improvements?
+   For storage, FP16 changes the file size by -49.7%. For speed on this CPU it is not clearly different from FP32 (1.02x; the round-to-round ranges overlap). Its benefit should therefore be judged mainly on storage, unless the target hardware has native FP16 arithmetic.
+
+7. What are the limitations of Colab benchmarking?
+   The machine is a shared virtual machine (Intel(R) Xeon(R) CPU @ 2.20GHz) with uncontrolled frequency, co-tenants and no power sensor. Timings include Python call overhead, which is large relative to such a small model. Results may change between sessions and do not transfer directly to ARM or microcontroller hardware. Accuracy comes from one training seed and 9 test subjects.
+
+8. How do the findings relate to Green AI and SDG 13?
+   The experiment reports efficiency next to accuracy, as Green AI recommends. Smaller models need less storage and data transfer, and may need less compute energy on suitable hardware. This is relevant to SDG 13 as a resource-efficiency practice, but this notebook did not measure energy or carbon emissions and makes no claim of an emission reduction. Training energy was not measured either.
+
+Energy: reported only where physically measured; no carbon figures are claimed.
+
+Conclusion:
+**How much accuracy do we sacrifice by reducing precision?**
+
+| Variant | Accuracy | Change vs FP32 | Size reduction | Median speedup |
+|---|---|---|---|---|
+| FP32 | 92.47% | +0.000 pp | 0.0% | 1.00x |
+| FP16 | 92.47% | +0.000 pp | 49.7% | 1.02x |
+| INT8 | 92.47% | +0.000 pp | 73.0% | 0.75x |
+
+In this experiment, moving from FP32 to INT8 changed accuracy by **+0.000 percentage points** while changing storage by **-73.0%**. Latency conclusions are specific to the Colab CPU. Energy savings remain **unverified** until measured with external hardware.
+
+**Future work:** repeat over several seeds, measure energy on an edge device, try quantization-aware training and pruning, and include the cost of feature extraction.

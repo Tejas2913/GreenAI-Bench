@@ -1,0 +1,64 @@
+GreenAI Bench: TinyML analysis report (software only; no hardware)
+============================================================
+python: 3.13.18
+tensorflow: 2.21.0
+keras: 3.13.2
+numpy: 2.4.6
+scikit-learn: 1.6.1
+platform: Linux-6.6.159+-x86_64-with-glibc2.39
+cpu: Intel(R) Xeon(R) CPU @ 2.20GHz
+logical_cpus: 2
+seed: 42
+
+Experiment status:
+  memory: completed
+  deployment: completed
+  batch: completed
+  streaming: completed
+
+Consolidated comparison:
+                                                                                                  FP32                                 FP16                                 INT8
+Metric                                                                                                                                                                          
+Accuracy (%)                                                                                 92.466916                            92.466916                            92.466916
+Macro precision (%)                                                                          92.758292                            92.758292                            92.757846
+Macro recall (%)                                                                             92.505856                            92.505856                            92.490812
+Macro F1-score (%)                                                                           92.525877                            92.525877                            92.517344
+Model storage size (KB)                                                                     726.773438                           365.785156                             195.9375
+Input tensor memory (bytes)                                                                       2244                                 2244                                  561
+Output tensor memory (bytes)                                                                        24                                   24                                    6
+Estimated peak live runtime tensor memory (KB)                                                3.203125                           727.484375                               0.8125
+Batch-1 median latency per sample (ms)                                                        0.027502                             0.027146                              0.03613
+Batch-8 median latency per sample (ms)                                                        0.009423                             0.009413                             0.011151
+Batch-16 median latency per sample (ms)                                                       0.007027                             0.007183                             0.009638
+Batch-32 median latency per sample (ms)                                                       0.007006                             0.006884                             0.008331
+Batch-64 median latency per sample (ms)                                                       0.006327                             0.006215                             0.007929
+Best batch throughput (samples/s)                                                        137240.465748                        159008.729641                        124291.284783
+Streaming mean latency (ms)                                                                   0.031683                             0.030755                             0.045503
+Streaming p95 latency (ms)                                                                     0.04564                             0.041548                             0.077842
+Deployment compatibility (static)               Suitable with additional implementation considerations  Potential compatibility limitations  Suitable based on static inspection
+
+[memory]
+- Least storage: INT8 (195.9 KB file).
+- File sizes relative to FP32: FP32 100.0%, FP16 50.3%, INT8 27.0%.
+- Estimated peak live runtime tensor memory: FP32 3.20 KB, FP16 727.48 KB, INT8 0.81 KB. Lowest: INT8.
+- FP16 creates 724.3 KB of dequantized weight copies at run time in the unmodified graph, so its smaller file need not mean less RAM.
+- Flash/storage holds the model file; RAM holds changing tensors. File size is not RAM usage. Real arena requirements must be measured on the target.
+- The memory estimate includes dequantized weight copies; it is not a microcontroller RAM or TensorFlow Lite Micro arena measurement and excludes scratch buffers and runtime overhead.
+
+[deployment]
+- **FP32: Suitable with additional implementation considerations.** float arithmetic is slow on microcontrollers without an FPU; 6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file; needs at least 727 KB of storage for the model, plus runtime code; the 561-feature extraction pipeline is not part of the model.
+- **FP16: Potential compatibility limitations.** float16 constants need a DEQUANTIZE kernel that accepts float16; 6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file; needs at least 366 KB of storage for the model, plus runtime code; the 561-feature extraction pipeline is not part of the model.
+- **INT8: Suitable based on static inspection.** 6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file; needs at least 196 KB of storage for the model, plus runtime code; the 561-feature extraction pipeline is not part of the model.
+
+[batch]
+- Median amortised latency per sample, batch 1 -> 64: FP32 0.0275 -> 0.0063 ms, FP16 0.0271 -> 0.0062 ms, INT8 0.0361 -> 0.0079 ms.
+- Throughput at batch 64 relative to batch 1: FP32 4.40x, FP16 4.52x, INT8 5.27x.
+- Lowest batch-1 median: FP16.
+- Largest relative benefit from batching: INT8.
+- Batch 1 matters most for TinyML because a device normally classifies each window as it arrives; waiting to fill a batch delays the response and needs more RAM. High batch throughput is not low single-window latency.
+
+[streaming]
+- Lowest median sequential latency: FP32 (0.0282 ms).
+- Variability (p95 / median): FP32 1.62x, FP16 1.47x, INT8 1.92x.
+- Largest single latency: FP32 2.849 ms, FP16 0.612 ms, INT8 1.065 ms. Spikes on a shared virtual machine can come from the operating system rather than the model.
+- Windows slower than the 1280 ms window period: FP32 0, FP16 0, INT8 0. This speaks only to software-level inference on this host; it excludes sensing and feature extraction and says nothing about microcontroller latency.

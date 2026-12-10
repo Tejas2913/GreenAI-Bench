@@ -1,0 +1,191 @@
+{
+  "project": "GreenAI Bench: How Much Accuracy Does Saving Energy Cost?",
+  "dataset": "UCI HAR (Human Activity Recognition Using Smartphones)",
+  "models": [
+    "FP32",
+    "FP16",
+    "INT8"
+  ],
+  "class_names": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cpus": 2,
+    "seed": 42
+  },
+  "consolidated_metrics": {
+    "FP32": {
+      "Accuracy": "92.4669%",
+      "Macro precision": "92.7583%",
+      "Macro recall": "92.5059%",
+      "Macro F1": "92.5259%",
+      "Model size": "726.8 KB",
+      "Median batch-1 latency": "0.0275 ms",
+      "Batch-1 throughput": "137,240 sps",
+      "Est. runtime tensor memory": "3.20 KB (est.)",
+      "Prediction agreement w/ FP32": "reference"
+    },
+    "FP16": {
+      "Accuracy": "92.4669%",
+      "Macro precision": "92.7583%",
+      "Macro recall": "92.5059%",
+      "Macro F1": "92.5259%",
+      "Model size": "365.8 KB",
+      "Median batch-1 latency": "0.0271 ms",
+      "Batch-1 throughput": "159,009 sps",
+      "Est. runtime tensor memory": "727.48 KB (est.)",
+      "Prediction agreement w/ FP32": "100.00%"
+    },
+    "INT8": {
+      "Accuracy": "92.4669%",
+      "Macro precision": "92.7578%",
+      "Macro recall": "92.4908%",
+      "Macro F1": "92.5173%",
+      "Model size": "195.9 KB",
+      "Median batch-1 latency": "0.0361 ms",
+      "Batch-1 throughput": "124,291 sps",
+      "Est. runtime tensor memory": "0.81 KB (est.)",
+      "Prediction agreement w/ FP32": "99.73%"
+    }
+  },
+  "per_class_f1": {
+    "FP32": {
+      "WALKING": 0.9542619542619543,
+      "WALKING_UPSTAIRS": 0.9243188698284561,
+      "WALKING_DOWNSTAIRS": 0.9330085261875761,
+      "SITTING": 0.8802336903602727,
+      "STANDING": 0.888465204957102,
+      "LAYING": 0.9712643678160919
+    },
+    "FP16": {
+      "WALKING": 0.9542619542619543,
+      "WALKING_UPSTAIRS": 0.9243188698284561,
+      "WALKING_DOWNSTAIRS": 0.9330085261875761,
+      "SITTING": 0.8802336903602727,
+      "STANDING": 0.888465204957102,
+      "LAYING": 0.9712643678160919
+    },
+    "INT8": {
+      "WALKING": 0.9544513457556936,
+      "WALKING_UPSTAIRS": 0.9212121212121213,
+      "WALKING_DOWNSTAIRS": 0.9315403422982885,
+      "SITTING": 0.8824101068999028,
+      "STANDING": 0.8901623686723973,
+      "LAYING": 0.9712643678160919
+    }
+  },
+  "mcnemar": {
+    "FP16": {
+      "n_test_samples": 2947,
+      "agreement_pct": 100.0,
+      "predictions_changed": 0,
+      "only_fp32_correct": 0,
+      "only_quantized_correct": 0,
+      "discordant_pairs": 0,
+      "mcnemar_p_value": 1.0,
+      "significant_at_5pct": 0
+    },
+    "INT8": {
+      "n_test_samples": 2947,
+      "agreement_pct": 99.7285374957584,
+      "predictions_changed": 8,
+      "only_fp32_correct": 4,
+      "only_quantized_correct": 4,
+      "discordant_pairs": 8,
+      "mcnemar_p_value": 1.0,
+      "significant_at_5pct": 0
+    }
+  },
+  "ece": {
+    "FP32": 0.014242523073300647,
+    "FP16": 0.014242468322783707,
+    "INT8": 0.013288141480129696
+  },
+  "noise_robustness": [
+    {
+      "noise_level": "clean",
+      "model": "FP32",
+      "accuracy": 0.9246691550729556,
+      "macro_f1": 0.9252587689019088
+    },
+    {
+      "noise_level": "clean",
+      "model": "FP16",
+      "accuracy": 0.9246691550729556,
+      "macro_f1": 0.9252587689019088
+    },
+    {
+      "noise_level": "clean",
+      "model": "INT8",
+      "accuracy": 0.9246691550729556,
+      "macro_f1": 0.9251734421090826
+    },
+    {
+      "noise_level": "low",
+      "model": "FP32",
+      "accuracy": 0.9229725144214456,
+      "macro_f1": 0.9237735859815279
+    },
+    {
+      "noise_level": "low",
+      "model": "FP16",
+      "accuracy": 0.9229725144214456,
+      "macro_f1": 0.9237735859815279
+    },
+    {
+      "noise_level": "low",
+      "model": "INT8",
+      "accuracy": 0.9216152019002375,
+      "macro_f1": 0.9221953775012531
+    },
+    {
+      "noise_level": "medium",
+      "model": "FP32",
+      "accuracy": 0.9229725144214456,
+      "macro_f1": 0.9235576695522015
+    },
+    {
+      "noise_level": "medium",
+      "model": "FP16",
+      "accuracy": 0.9229725144214456,
+      "macro_f1": 0.9235576695522015
+    },
+    {
+      "noise_level": "medium",
+      "model": "INT8",
+      "accuracy": 0.9209365456396336,
+      "macro_f1": 0.9213562353112698
+    },
+    {
+      "noise_level": "high",
+      "model": "FP32",
+      "accuracy": 0.9216152019002375,
+      "macro_f1": 0.9221495922635349
+    },
+    {
+      "noise_level": "high",
+      "model": "FP16",
+      "accuracy": 0.9216152019002375,
+      "macro_f1": 0.9221495922635349
+    },
+    {
+      "noise_level": "high",
+      "model": "INT8",
+      "accuracy": 0.9212758737699356,
+      "macro_f1": 0.921711402208694
+    }
+  ],
+  "note": "No energy, power, battery or carbon values were measured. Latencies are from a shared Colab CPU and do not represent microcontroller performance. Memory figures are estimates from tensor-shape analysis."
+}

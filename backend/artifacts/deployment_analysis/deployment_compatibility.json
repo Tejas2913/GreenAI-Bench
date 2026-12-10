@@ -1,0 +1,181 @@
+{
+  "analysis_type": "software-based static inspection; no hardware deployment",
+  "tensorflow_version": "2.21.0",
+  "models": {
+    "FP32": {
+      "classification": "Suitable with additional implementation considerations",
+      "input": {
+        "name": "serving_default_features:0",
+        "shape": [
+          1,
+          561
+        ],
+        "shape_signature": [
+          -1,
+          561
+        ],
+        "dtype": "float32",
+        "scales": [],
+        "zero_points": [],
+        "has_dynamic_dimension": true
+      },
+      "output": {
+        "name": "StatefulPartitionedCall_1:0",
+        "shape": [
+          1,
+          6
+        ],
+        "shape_signature": [
+          -1,
+          6
+        ],
+        "dtype": "float32",
+        "scales": [],
+        "zero_points": [],
+        "has_dynamic_dimension": true
+      },
+      "operators": [
+        "FULLY_CONNECTED",
+        "SOFTMAX"
+      ],
+      "operator_count": 5,
+      "tensor_dtypes": [
+        "float32"
+      ],
+      "tensors_with_dynamic_dimension": [
+        "serving_default_features:0",
+        "har_mlp_1/dense_1/MatMul;har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd",
+        "har_mlp_1/dense_1_2/MatMul;har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd",
+        "har_mlp_1/dense_2_1/MatMul;har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd",
+        "har_mlp_1/activity_1/MatMul;har_mlp_1/activity_1/BiasAdd",
+        "StatefulPartitionedCall_1:0"
+      ],
+      "limitations": [
+        "float arithmetic is slow on microcontrollers without an FPU",
+        "6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file",
+        "needs at least 727 KB of storage for the model, plus runtime code",
+        "the 561-feature extraction pipeline is not part of the model"
+      ]
+    },
+    "FP16": {
+      "classification": "Potential compatibility limitations",
+      "input": {
+        "name": "serving_default_features:0",
+        "shape": [
+          1,
+          561
+        ],
+        "shape_signature": [
+          -1,
+          561
+        ],
+        "dtype": "float32",
+        "scales": [],
+        "zero_points": [],
+        "has_dynamic_dimension": true
+      },
+      "output": {
+        "name": "StatefulPartitionedCall_1:0",
+        "shape": [
+          1,
+          6
+        ],
+        "shape_signature": [
+          -1,
+          6
+        ],
+        "dtype": "float32",
+        "scales": [],
+        "zero_points": [],
+        "has_dynamic_dimension": true
+      },
+      "operators": [
+        "DEQUANTIZE",
+        "FULLY_CONNECTED",
+        "SOFTMAX"
+      ],
+      "operator_count": 13,
+      "tensor_dtypes": [
+        "float16",
+        "float32"
+      ],
+      "tensors_with_dynamic_dimension": [
+        "serving_default_features:0",
+        "har_mlp_1/dense_1/MatMul;har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd",
+        "har_mlp_1/dense_1_2/MatMul;har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd",
+        "har_mlp_1/dense_2_1/MatMul;har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd",
+        "har_mlp_1/activity_1/MatMul;har_mlp_1/activity_1/BiasAdd",
+        "StatefulPartitionedCall_1:0"
+      ],
+      "limitations": [
+        "float16 constants need a DEQUANTIZE kernel that accepts float16",
+        "6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file",
+        "needs at least 366 KB of storage for the model, plus runtime code",
+        "the 561-feature extraction pipeline is not part of the model"
+      ]
+    },
+    "INT8": {
+      "classification": "Suitable based on static inspection",
+      "input": {
+        "name": "serving_default_features:0",
+        "shape": [
+          1,
+          561
+        ],
+        "shape_signature": [
+          -1,
+          561
+        ],
+        "dtype": "int8",
+        "scales": [
+          0.11576208472251892
+        ],
+        "zero_points": [
+          -67
+        ],
+        "has_dynamic_dimension": true
+      },
+      "output": {
+        "name": "StatefulPartitionedCall_1:0",
+        "shape": [
+          1,
+          6
+        ],
+        "shape_signature": [
+          -1,
+          6
+        ],
+        "dtype": "int8",
+        "scales": [
+          0.00390625
+        ],
+        "zero_points": [
+          -128
+        ],
+        "has_dynamic_dimension": true
+      },
+      "operators": [
+        "FULLY_CONNECTED",
+        "SOFTMAX"
+      ],
+      "operator_count": 5,
+      "tensor_dtypes": [
+        "int32",
+        "int8"
+      ],
+      "tensors_with_dynamic_dimension": [
+        "serving_default_features:0",
+        "har_mlp_1/dense_1/MatMul;har_mlp_1/dense_1/Relu;har_mlp_1/dense_1/BiasAdd",
+        "har_mlp_1/dense_1_2/MatMul;har_mlp_1/dense_1_2/Relu;har_mlp_1/dense_1_2/BiasAdd",
+        "har_mlp_1/dense_2_1/MatMul;har_mlp_1/dense_2_1/Relu;har_mlp_1/dense_2_1/BiasAdd",
+        "har_mlp_1/activity_1/MatMul;har_mlp_1/activity_1/BiasAdd",
+        "StatefulPartitionedCall_1:0"
+      ],
+      "limitations": [
+        "6 tensors have a dynamic dimension in the shape signature (typically the batch axis); fix the batch size to 1 and check that the TFLM build accepts the file",
+        "needs at least 196 KB of storage for the model, plus runtime code",
+        "the 561-feature extraction pipeline is not part of the model"
+      ]
+    }
+  }
+}

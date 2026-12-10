@@ -1,0 +1,4 @@
+model,file_size_bytes,file_size_kb,constant_weight_bias_kb,input_tensor_bytes,output_tensor_bytes,runtime_tensors_sum_kb,dequantized_weight_copies_kb,estimated_peak_live_runtime_tensor_memory_kb,tensor_count
+FP32,744216.0,726.7734375,724.2734375,2244.0,24.0,3.98828125,0.0,3.203125,14.0
+FP16,374564.0,365.78515625,362.13671875,2244.0,24.0,728.26171875,724.2734375,727.484375,22.0
+INT8,200640.0,195.9375,182.3984375,561.0,6.0,0.9970703125,0.0,0.8125,14.0

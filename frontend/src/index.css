@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #090d12;
+    color: #e2e8f0;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f141b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #273344;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+.ga-grid-bg {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ga-card-surface {
+  background: linear-gradient(180deg, rgba(21, 28, 37, 0.92) 0%, rgba(15, 20, 27, 0.96) 100%);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+}
+
+.ga-hero-surface {
+  background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.2), transparent 55%),
+    linear-gradient(135deg, rgba(6, 78, 59, 0.6) 0%, rgba(15, 23, 42, 0.95) 60%, rgba(15, 20, 27, 0.98) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}

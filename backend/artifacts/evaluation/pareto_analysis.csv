@@ -1,0 +1,4 @@
+model,accuracy_pct,size_kb,batch1_latency_ms,pareto_size,pareto_latency
+FP32,92.46691550729555,726.7734375,0.027502,False,False
+FP16,92.46691550729555,365.78515625,0.027146,False,True
+INT8,92.46691550729555,195.9375,0.0361295,True,False

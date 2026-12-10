@@ -1,0 +1,7 @@
+,FP32,FP16,INT8
+MACs per inference,184960,184960,184960
+Weight matrix storage (KB),722.5,361.25,180.625
+Model file size (KB),726.7734375,365.78515625,195.9375
+Median latency (ms),0.0326035,0.032067,0.043762
+CPU time per inference (ms),0.039802727142858076,0.03554003657142906,0.05262383714285842
+Measured energy (mJ/inference),Not measured,Not measured,Not measured

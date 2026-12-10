@@ -1,0 +1,3 @@
+comparison,n_test_samples,agreement_pct,predictions_changed,only_fp32_correct,only_quantized_correct,discordant_pairs,mcnemar_p_value,significant_at_5pct,interpretation
+FP32 vs FP16,2947,100.0,0,0,0,0,1.0,False,No statistically detectable difference in error patterns (p=1).
+FP32 vs INT8,2947,99.7285374957584,8,4,4,8,1.0,False,No statistically detectable difference in error patterns (p=1).

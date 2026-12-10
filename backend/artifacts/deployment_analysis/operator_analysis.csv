@@ -1,0 +1,24 @@
+model,position,operator,input_types,output_types,note
+FP32,0,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP32,1,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP32,2,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP32,3,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP32,4,SOFTMAX,float32,float32,verify kernel and data type in target TFLM build
+FP16,0,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,1,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,2,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,3,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,4,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,5,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,6,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,7,DEQUANTIZE,float16,float32,float16 DEQUANTIZE: reported unsupported in TFLM
+FP16,8,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP16,9,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP16,10,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP16,11,FULLY_CONNECTED,"float32, float32, float32",float32,verify kernel and data type in target TFLM build
+FP16,12,SOFTMAX,float32,float32,verify kernel and data type in target TFLM build
+INT8,0,FULLY_CONNECTED,"int8, int8, int32",int8,verify kernel and data type in target TFLM build
+INT8,1,FULLY_CONNECTED,"int8, int8, int32",int8,verify kernel and data type in target TFLM build
+INT8,2,FULLY_CONNECTED,"int8, int8, int32",int8,verify kernel and data type in target TFLM build
+INT8,3,FULLY_CONNECTED,"int8, int8, int32",int8,verify kernel and data type in target TFLM build
+INT8,4,SOFTMAX,int8,int8,verify kernel and data type in target TFLM build

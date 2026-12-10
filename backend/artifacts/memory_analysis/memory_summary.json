@@ -1,0 +1,48 @@
+{
+  "measured": [
+    "file_size_bytes",
+    "file_size_kb"
+  ],
+  "estimated": [
+    "estimated_peak_live_runtime_tensor_memory_kb"
+  ],
+  "note": "All other values are computed from tensor shapes and dtypes. Not target-device RAM.",
+  "definition": {
+    "estimated_peak_live_runtime_tensor_memory_kb": "Estimated peak size of simultaneously live non-constant tensors, including dequantized weight copies. Not a microcontroller RAM or TFLite Micro arena measurement; excludes scratch buffers and runtime overhead."
+  },
+  "models": {
+    "FP32": {
+      "file_size_bytes": 744216.0,
+      "file_size_kb": 726.7734375,
+      "constant_weight_bias_kb": 724.2734375,
+      "input_tensor_bytes": 2244.0,
+      "output_tensor_bytes": 24.0,
+      "runtime_tensors_sum_kb": 3.98828125,
+      "dequantized_weight_copies_kb": 0.0,
+      "estimated_peak_live_runtime_tensor_memory_kb": 3.203125,
+      "tensor_count": 14.0
+    },
+    "FP16": {
+      "file_size_bytes": 374564.0,
+      "file_size_kb": 365.78515625,
+      "constant_weight_bias_kb": 362.13671875,
+      "input_tensor_bytes": 2244.0,
+      "output_tensor_bytes": 24.0,
+      "runtime_tensors_sum_kb": 728.26171875,
+      "dequantized_weight_copies_kb": 724.2734375,
+      "estimated_peak_live_runtime_tensor_memory_kb": 727.484375,
+      "tensor_count": 22.0
+    },
+    "INT8": {
+      "file_size_bytes": 200640.0,
+      "file_size_kb": 195.9375,
+      "constant_weight_bias_kb": 182.3984375,
+      "input_tensor_bytes": 561.0,
+      "output_tensor_bytes": 6.0,
+      "runtime_tensors_sum_kb": 0.9970703125,
+      "dequantized_weight_copies_kb": 0.0,
+      "estimated_peak_live_runtime_tensor_memory_kb": 0.8125,
+      "tensor_count": 14.0
+    }
+  }
+}

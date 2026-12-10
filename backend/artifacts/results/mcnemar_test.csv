@@ -1,0 +1,3 @@
+,only FP32 correct,only quantized correct,predictions differing from FP32,McNemar p-value
+FP16,0.0,0.0,0.0,1.0
+INT8,4.0,4.0,8.0,1.0

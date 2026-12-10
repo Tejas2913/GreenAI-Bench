@@ -1,0 +1,38 @@
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+
+# Frontend / Node / Vite / TypeScript
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Environment variables & secrets
+.env
+.env.*
+
+# OS, Editor & temp/log files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+*.part
+
+# Duplicate/outdated archives, legacy root artifacts folder & intermediate notebook
+/artifacts/
+greenai_bench_artifacts.zip
+greenai_bench_final_artifacts.zip
+GreenAI_Bench_UCI_HAR (1).ipynb
+
+# Local runtime cache for raw UCI downloads (pre-built har_test_samples.npz is tracked)
+backend/artifacts/raw_uci/

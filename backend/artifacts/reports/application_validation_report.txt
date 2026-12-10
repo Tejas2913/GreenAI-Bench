@@ -1,0 +1,13 @@
+GreenAI Bench: application compatibility validation
+
+har_test_samples.npz: X_test (2947, 561) float32, y_test (2947,) int32
+X_test is ALREADY normalized: do not normalize it again.
+Use normalization_stats.npz only for new, un-normalized 561-feature vectors.
+Labels / model output index: 0=WALKING, 1=WALKING_UPSTAIRS, 2=WALKING_DOWNSTAIRS, 3=SITTING, 4=STANDING, 5=LAYING
+
+FP32: input float32 [1, 561] (scale, zero point) (0.0, 0); output float32 [1, 6] (scale, zero point) (0.0, 0); accuracy 92.4669% (matches evaluation); batch-1 accuracy 92.4669%, 0 predictions differ from batched inference
+FP16: input float32 [1, 561] (scale, zero point) (0.0, 0); output float32 [1, 6] (scale, zero point) (0.0, 0); accuracy 92.4669% (matches evaluation); batch-1 accuracy 92.4669%, 0 predictions differ from batched inference
+INT8: input int8 [1, 561] (scale, zero point) (0.11576208472251892, -67); output int8 [1, 6] (scale, zero point) (0.00390625, -128); accuracy 92.4669% (matches evaluation); batch-1 accuracy 92.4669%, 0 predictions differ from batched inference
+
+INT8 needs q = clip(round(x / scale) + zero_point, -128, 127) before inference.
+These checks use Python and TensorFlow; the React + FastAPI application itself was not run.
