@@ -6,7 +6,7 @@ A full-stack **React + FastAPI** benchmarking and live inference application com
 
 ## Research Objective & SDG 13 Connection
 
-**Research question:** *How much accuracy do we sacrifice when reducing model precision, storage requirements, and computational costs?*
+**Research question:** *How much accuracy do we sacrifice when reducing model precision and model storage, and what runtime and memory trade-offs emerge?*
 
 Under **UN SDG 13 (Climate Action)**, GreenAI Bench investigates whether post-training quantization (`FP32 → FP16 → INT8`) preserves predictive quality while shrinking model storage and runtime footprint for resource-constrained edge deployments.
 
@@ -41,6 +41,10 @@ Under **UN SDG 13 (Climate Action)**, GreenAI Bench investigates whether post-tr
 | **FP32** | 92.47% | 726.8 KB | 3.20 KB | 0.0275 ms | 0.0063 ms | 0.0317 ms | Suitable w/ considerations |
 | **FP16** | 92.47% | 365.8 KB (-49.7%) | 727.48 KB | 0.0271 ms | 0.0062 ms | 0.0308 ms | Potential compatibility limitations |
 | **INT8** | 92.47% | 195.9 KB (-73.0%) | 0.81 KB | 0.0361 ms | 0.0079 ms | 0.0455 ms | Suitable based on static inspection |
+
+**Memory interpretation:** Estimated peak live runtime tensor memory is a software-derived estimate, not measured MCU RAM. The FP16 estimate includes dequantized weight copies, which explains its higher value. These figures should not be interpreted as actual TensorFlow Lite Micro tensor arena requirements.
+
+**Latency interpretation:** Latency figures are software benchmarks from the notebook's host execution environment, not measurements from a physical microcontroller. Batch-64 results represent the configured batch benchmark and should not be interpreted as single-sample streaming latency.
 
 *Scientific honesty note: No microcontroller, physical sensor, or power meter was attached. Physical electricity (`mJ/inference`), battery life, and carbon emissions were not measured.*
 
@@ -106,6 +110,8 @@ TinyML_CIA3/
 
 ```powershell
 cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
@@ -116,7 +122,7 @@ In a second terminal:
 
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -149,3 +155,13 @@ Open `http://localhost:5173` in your browser.
 - **Model Size Reduction ≠ Measured Energy Savings:** Actual electricity consumption (`mJ/inference`), battery drain, and carbon emissions (`gCO₂e`) were **not measured** because Colab VMs lack physical wattage meters.
 - **Software-Only TinyML Evaluation:** Compatibility checks, tensor memory figures (`estimated_peak_live_runtime_tensor_memory_kb`), and streaming latency traces are static inspections or host-CPU software simulations—no physical ESP32, Arduino, or ARM Cortex-M microcontroller deployment was performed.
 - **Feature Extraction Excluded:** Inference timings reflect TFLite forward passes on pre-extracted 561-feature vectors and exclude raw IMU sensor sampling and signal-processing compute.
+
+---
+
+## Author
+
+**Tejas R M**  
+M.Sc. Artificial Intelligence and Machine Learning  
+CHRIST University
+
+GitHub: [@Tejas2913](https://github.com/Tejas2913)
