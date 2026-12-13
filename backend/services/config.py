@@ -17,6 +17,12 @@ BENCHMARKING_DIR = ARTIFACTS_DIR / "benchmarking"
 STREAMING_DIR = ARTIFACTS_DIR / "streaming"
 REPORTS_DIR = ARTIFACTS_DIR / "reports"
 EVALUATION_DIR = ARTIFACTS_DIR / "evaluation"
+TFLM_DEPLOYMENT_DIR = ARTIFACTS_DIR / "tflm_deployment"
+TFLM_REPORT_PATH = TFLM_DEPLOYMENT_DIR / "tflm_deployment_report.json"
+
+TFLM_HOST_DIR = WORKSPACE_DIR / "tflm_host"
+TFLM_EXE_NAME = "tflm_har_runner.exe"
+TFLM_EXE_PATH = TFLM_HOST_DIR / "build" / TFLM_EXE_NAME
 
 RAW_UCI_DIR = DATA_DIR / "raw_uci_har"
 TEST_SAMPLES_NPZ = ARTIFACTS_DIR / "har_test_samples.npz"

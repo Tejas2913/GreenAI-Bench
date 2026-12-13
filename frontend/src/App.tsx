@@ -10,6 +10,7 @@ import type {
   ModelsResponse,
   PageId,
   StreamingInferenceResponse,
+  TflmDeploymentResponse,
 } from "@/types";
 import {
   fetchBatchBenchmarking,
@@ -20,6 +21,7 @@ import {
   fetchMetrics,
   fetchModels,
   fetchStreamingInference,
+  fetchTflmDeployment,
 } from "@/services/api";
 import { formatApiError } from "@/lib/utils";
 import { Sidebar } from "@/components/Sidebar";
@@ -32,6 +34,7 @@ import { EfficiencyAnalysis } from "@/pages/EfficiencyAnalysis";
 import { DeploymentCompatibility } from "@/pages/DeploymentCompatibility";
 import { BatchBenchmarking } from "@/pages/BatchBenchmarking";
 import { StreamingInference } from "@/pages/StreamingInference";
+import { TflmSimulation } from "@/pages/TflmSimulation";
 import { SDG13 } from "@/pages/SDG13";
 
 export default function App() {
@@ -52,6 +55,7 @@ export default function App() {
     useState<StreamingInferenceResponse | null>(null);
   const [evaluationData, setEvaluationData] =
     useState<EvaluationSuiteResponse | null>(null);
+  const [tflmData, setTflmData] = useState<TflmDeploymentResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,7 +63,7 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      const [h, m, md, mem, dep, bat, str, ev] = await Promise.all([
+      const [h, m, md, mem, dep, bat, str, ev, tflm] = await Promise.all([
         fetchHealth(),
         fetchMetrics(),
         fetchModels(),
@@ -68,6 +72,7 @@ export default function App() {
         fetchBatchBenchmarking(),
         fetchStreamingInference(),
         fetchEvaluationSuite(),
+        fetchTflmDeployment().catch(() => null),
       ]);
       setHealth(h);
       setMetrics(m);
@@ -77,6 +82,7 @@ export default function App() {
       setBatchingData(bat);
       setStreamingData(str);
       setEvaluationData(ev);
+      setTflmData(tflm);
     } catch (err) {
       setError(
         `Unable to reach the FastAPI backend at /api. Make sure uvicorn is running on port 8000.\n\nDetails: ${formatApiError(err)}`
@@ -171,6 +177,15 @@ export default function App() {
               {activePage === "streaming" && (
                 <StreamingInference streaming={streamingData} />
               )}
+              {activePage === "tflm" &&
+                (tflmData ? (
+                  <TflmSimulation deployment={tflmData} />
+                ) : (
+                  <ErrorBanner
+                    title="TFLite Micro Simulation Unavailable"
+                    message="TFLite Micro deployment report is not available from /api/tflm/deployment."
+                  />
+                ))}
               {activePage === "sdg13" && (
                 <SDG13 metrics={metrics} evaluation={evaluationData} />
               )}

@@ -1,0 +1,6 @@
+{
+  "runtime": "TensorFlow Lite Micro (official tensorflow/tflite-micro)",
+  "repository": "https://github.com/tensorflow/tflite-micro.git",
+  "pinned_commit": "dfa2fe57c3cb6bb3460dac5e3d001176349ae8f1",
+  "commit_date": "2026-12-10T21:49:02Z"
+}

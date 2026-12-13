@@ -15,6 +15,9 @@ import type {
   SamplesSummaryResponse,
   SinglePredictResponse,
   StreamingInferenceResponse,
+  TflmDeploymentResponse,
+  TflmInferResponse,
+  TflmLiveBenchmarkResponse,
 } from "@/types";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
@@ -180,4 +183,33 @@ export async function runLocalBenchmark(params: {
 
 export function getCsvTemplateUrl(sampleId = 0): string {
   return `${API_BASE}/api/samples/template?sample_id=${sampleId}`;
+}
+
+export async function fetchTflmDeployment(): Promise<TflmDeploymentResponse> {
+  const { data } = await apiClient.get<TflmDeploymentResponse>(
+    "/api/tflm/deployment"
+  );
+  return data;
+}
+
+export async function runTflmInference(payload: {
+  sample_id: number;
+}): Promise<TflmInferResponse> {
+  const { data } = await apiClient.post<TflmInferResponse>(
+    "/api/tflm/infer",
+    payload
+  );
+  return data;
+}
+
+export async function runTflmBenchmark(params: {
+  warmup_runs: number;
+  iterations: number;
+}): Promise<TflmLiveBenchmarkResponse> {
+  const { data } = await apiClient.post<TflmLiveBenchmarkResponse>(
+    "/api/tflm/benchmark",
+    params,
+    { timeout: 60000 }
+  );
+  return data;
 }

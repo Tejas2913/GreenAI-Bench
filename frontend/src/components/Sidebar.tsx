@@ -8,6 +8,7 @@ import {
   Layers,
   LayoutDashboard,
   Leaf,
+  Microchip,
   Radio,
   CheckCircle2,
   AlertTriangle,
@@ -48,6 +49,7 @@ const NAV_GROUPS: Array<{
       { id: "deployment", label: "Deployment Compatibility", icon: HardDriveDownload },
       { id: "batching", label: "Batch Benchmarking", icon: Layers },
       { id: "streaming", label: "Streaming Inference", icon: Radio },
+      { id: "tflm", label: "TFLite Micro Simulation", icon: Microchip },
     ],
   },
   {

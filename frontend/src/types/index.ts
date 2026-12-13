@@ -9,6 +9,7 @@ export type PageId =
   | "deployment"
   | "batching"
   | "streaming"
+  | "tflm"
   | "sdg13";
 
 export interface HealthResponse {
@@ -24,6 +25,7 @@ export interface HealthResponse {
     benchmarking: boolean;
     streaming: boolean;
     evaluation?: boolean;
+    tflm_simulation?: boolean;
   };
 }
 
@@ -527,4 +529,171 @@ export interface LocalBenchmarkResponse {
     tflite_threads: number;
   };
   results: LocalBenchmarkResultRow[];
+}
+
+export interface TflmLatencySummary {
+  mean: number;
+  median: number;
+  min: number;
+  max: number;
+  std: number;
+}
+
+export interface TflmAllocationBucket {
+  requested_bytes: number;
+  used_bytes: number;
+  count: number;
+}
+
+export interface TflmDeploymentResponse {
+  simulation_type: string;
+  generated_at_utc: string;
+  executable_ready: boolean;
+  live_inference_ready: boolean;
+  runtime: {
+    name: string;
+    repository: string;
+    pinned_commit: string;
+    schema_version: number;
+    compiler: string;
+  };
+  build_environment: {
+    os: string;
+    machine: string;
+    compiler: string;
+    build_system: string;
+    cpu_count: number | null;
+  };
+  model_specifications: {
+    model_filename: string;
+    model_sha256: string;
+    model_binary_bytes: number;
+    model_binary_kb: number;
+    class_names: string[];
+    num_features: number;
+    input_tensor: {
+      dtype: string;
+      shape: number[];
+      bytes: number;
+      scale: number;
+      zero_point: number;
+    };
+    output_tensor: {
+      dtype: string;
+      shape: number[];
+      bytes: number;
+      scale: number;
+      zero_point: number;
+    };
+  };
+  operator_compatibility: {
+    op_resolver: string;
+    subgraph_operators: string[];
+    operator_count: number;
+    all_ops_supported: boolean;
+    allocate_tensors_status: string;
+  };
+  memory_measurements: {
+    scope_note: string;
+    configured_arena_bytes: number;
+    actual_arena_used_bytes: number;
+    arena_utilization_pct: number;
+    input_tensor_bytes: number;
+    output_tensor_bytes: number;
+    recording_available: boolean;
+    recording_arena_capacity_bytes?: number;
+    recording_total_used_bytes?: number;
+    recording_requested_bytes?: number;
+    head_non_persistent_bytes?: number;
+    tail_persistent_bytes?: number;
+    recording_allocator_overhead_bytes?: number;
+    alignment_padding_overhead_bytes?: number;
+    allocation_buckets?: Record<string, TflmAllocationBucket>;
+  };
+  benchmark_statistics: {
+    scope_note: string;
+    init_ms: number;
+    alloc_ms: number;
+    warmup_runs: number;
+    iterations: number;
+    successful_inferences: number;
+    failed_inferences: number;
+    end_to_end_latency_ms: TflmLatencySummary;
+    invoke_only_latency_ms: TflmLatencySummary;
+  };
+  validation: {
+    samples_evaluated: number;
+    python_int8_accuracy_pct: number;
+    tflm_int8_accuracy_pct: number;
+    tflm_macro_precision_pct: number;
+    tflm_macro_recall_pct: number;
+    tflm_macro_f1_pct: number;
+    prediction_agreement_count: number;
+    prediction_agreement_pct: number;
+    mismatch_count: number;
+    mismatches: Array<{
+      sample_id: number;
+      true_label: string;
+      python_int8_label: string;
+      tflm_label: string;
+      python_confidence: number;
+      tflm_confidence: number;
+      max_score_diff: number;
+    }>;
+    max_output_score_diff: number;
+    mean_output_score_diff: number;
+    confusion_matrix: {
+      labels: string[];
+      counts: number[][];
+    };
+  };
+  limitations: string[];
+}
+
+export interface TflmInferResponse {
+  tflm_prediction: {
+    runtime: string;
+    predicted_index: number;
+    predicted_label: string;
+    confidence: number;
+    scores: number[];
+    scores_by_class: Record<string, number>;
+    raw_score_sum: number;
+    raw_int8_output: number[];
+    quantize_ms: number;
+    invoke_ms: number;
+    dequantize_ms: number;
+    end_to_end_ms: number;
+    input_dtype: string;
+    output_dtype: string;
+    cached_worker_reused: boolean;
+  };
+  python_int8_reference: {
+    predicted_index: number;
+    predicted_label: string;
+    confidence: number;
+    probabilities_by_class: Record<string, number>;
+    end_to_end_ms: number;
+    invoke_only_ms: number;
+  };
+  agreement_with_python_int8: boolean;
+  input_metadata: InputMetadata;
+}
+
+export interface TflmLiveBenchmarkResponse {
+  ok: boolean;
+  environment: string;
+  clock: string;
+  init_ms: number;
+  alloc_ms: number;
+  arena_used_bytes: number;
+  warmup_runs: number;
+  iterations: number;
+  successful_inferences: number;
+  failed_inferences: number;
+  end_to_end_latency_ms: TflmLatencySummary;
+  invoke_only_latency_ms: TflmLatencySummary;
+  measurement_type: string;
+  input_source: string;
+  scope_note: string;
 }

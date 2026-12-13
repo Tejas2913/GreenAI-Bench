@@ -1,0 +1,218 @@
+{
+  "simulation_type": "Host-based TensorFlow Lite Micro C++ deployment simulation (no physical ESP32 hardware)",
+  "generated_at_utc": "2026-12-13T13:07:44.293161+00:00",
+  "runtime": {
+    "name": "TensorFlow Lite Micro C++",
+    "repository": "https://github.com/tensorflow/tflite-micro.git",
+    "pinned_commit": "dfa2fe57c3cb6bb3460dac5e3d001176349ae8f1",
+    "schema_version": 3,
+    "compiler": "MinGW-w64 g++ 15.2.0"
+  },
+  "build_environment": {
+    "os": "Windows 10",
+    "machine": "AMD64",
+    "compiler": "MinGW-w64 g++ 15.2.0",
+    "build_system": "CMake + Ninja (-O2 -std=c++17 -fno-rtti -fno-exceptions)",
+    "cpu_count": 4
+  },
+  "model_specifications": {
+    "model_filename": "har_int8.tflite",
+    "model_sha256": "6f6bc1413ff035038154ade79d7e699453d0a97ae8d72a2b88e4b36df66fcbf5",
+    "model_binary_bytes": 200640,
+    "model_binary_kb": 195.9375,
+    "class_names": [
+      "WALKING",
+      "WALKING_UPSTAIRS",
+      "WALKING_DOWNSTAIRS",
+      "SITTING",
+      "STANDING",
+      "LAYING"
+    ],
+    "num_features": 561,
+    "input_tensor": {
+      "dtype": "int8",
+      "shape": [
+        1,
+        561
+      ],
+      "bytes": 561,
+      "scale": 0.115762085,
+      "zero_point": -67
+    },
+    "output_tensor": {
+      "dtype": "int8",
+      "shape": [
+        1,
+        6
+      ],
+      "bytes": 6,
+      "scale": 0.00390625,
+      "zero_point": -128
+    }
+  },
+  "operator_compatibility": {
+    "op_resolver": "MicroMutableOpResolver<2>(FULLY_CONNECTED, SOFTMAX)",
+    "subgraph_operators": [
+      "FULLY_CONNECTED",
+      "FULLY_CONNECTED",
+      "FULLY_CONNECTED",
+      "FULLY_CONNECTED",
+      "SOFTMAX"
+    ],
+    "operator_count": 5,
+    "all_ops_supported": true,
+    "allocate_tensors_status": "kTfLiteOk"
+  },
+  "memory_measurements": {
+    "scope_note": "Host-measured TFLite Micro tensor arena allocation bytes; not physical ESP32 SRAM.",
+    "configured_arena_bytes": 16384,
+    "actual_arena_used_bytes": 6080,
+    "arena_utilization_pct": 37.109375,
+    "input_tensor_bytes": 561,
+    "output_tensor_bytes": 6,
+    "recording_available": true,
+    "recording_arena_capacity_bytes": 24576,
+    "recording_total_used_bytes": 6288,
+    "recording_requested_bytes": 6252,
+    "head_non_persistent_bytes": 832,
+    "tail_persistent_bytes": 5456,
+    "recording_allocator_overhead_bytes": 456,
+    "alignment_padding_overhead_bytes": 36,
+    "allocation_buckets": {
+      "eval_tensor_data": {
+        "requested_bytes": 336,
+        "used_bytes": 336,
+        "count": 14
+      },
+      "persistent_tflite_tensor_data": {
+        "requested_bytes": 128,
+        "used_bytes": 128,
+        "count": 2
+      },
+      "persistent_quantization_data": {
+        "requested_bytes": 64,
+        "used_bytes": 64,
+        "count": 4
+      },
+      "persistent_buffer_data": {
+        "requested_bytes": 3984,
+        "used_bytes": 4020,
+        "count": 15
+      },
+      "node_and_registration_array": {
+        "requested_bytes": 320,
+        "used_bytes": 320,
+        "count": 5
+      },
+      "op_data": {
+        "requested_bytes": 0,
+        "used_bytes": 0,
+        "count": 0
+      }
+    }
+  },
+  "benchmark_statistics": {
+    "scope_note": "Measured on local host CPU using C++ std::chrono::steady_clock with official UCI HAR test windows; not ESP32 microcontroller speed or energy.",
+    "init_ms": 0.0545,
+    "alloc_ms": 0.1052,
+    "warmup_runs": 100,
+    "iterations": 2947,
+    "successful_inferences": 2947,
+    "failed_inferences": 0,
+    "end_to_end_latency_ms": {
+      "mean": 0.104429725,
+      "median": 0.0983,
+      "min": 0.0904,
+      "max": 0.9367,
+      "std": 0.0384589924
+    },
+    "invoke_only_latency_ms": {
+      "mean": 0.0875828639,
+      "median": 0.0821,
+      "min": 0.0754,
+      "max": 0.9186,
+      "std": 0.0369231367
+    }
+  },
+  "validation": {
+    "samples_evaluated": 2947,
+    "python_int8_accuracy_pct": 92.466916,
+    "tflm_int8_accuracy_pct": 92.466916,
+    "tflm_macro_precision_pct": 92.757846,
+    "tflm_macro_recall_pct": 92.490812,
+    "tflm_macro_f1_pct": 92.517344,
+    "prediction_agreement_count": 2947,
+    "prediction_agreement_pct": 100.0,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "max_output_score_diff": 0.04296851,
+    "mean_output_score_diff": 8.51e-05,
+    "python_batch_eval_seconds": 0.0289,
+    "confusion_matrix": {
+      "labels": [
+        "WALKING",
+        "WALKING_UPSTAIRS",
+        "WALKING_DOWNSTAIRS",
+        "SITTING",
+        "STANDING",
+        "LAYING"
+      ],
+      "counts": [
+        [
+          461,
+          28,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          456,
+          10,
+          0,
+          1,
+          0
+        ],
+        [
+          5,
+          34,
+          381,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          454,
+          36,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          66,
+          466,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          12,
+          507
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "This is a host-based TensorFlow Lite Micro deployment simulation.",
+    "No physical ESP32 deployment, live sensor acquisition, MCU RAM measurement or hardware power measurement was performed.",
+    "Host CPU latency and memory figures do not equal ESP32 Xtensa LX6/LX7 or RISC-V microcontroller timing or total firmware binary size.",
+    "The 561 engineered UCI HAR features are pre-extracted and pre-standardized; sensor sampling and feature computation are outside model inference."
+  ]
+}

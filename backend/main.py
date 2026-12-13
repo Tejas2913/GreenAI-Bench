@@ -26,6 +26,7 @@ from services.metrics_service import (  # noqa: E402
 )
 from services.model_loader import model_registry  # noqa: E402
 from services.preprocessing import load_normalization_stats  # noqa: E402
+from services.tflm_service import load_tflm_report, tflm_worker  # noqa: E402
 
 
 @asynccontextmanager
@@ -40,7 +41,13 @@ async def lifespan(_app: FastAPI):
     load_streaming_inference()
     load_evaluation_suite()
     load_test_dataset()
+    try:
+        load_tflm_report()
+    except Exception:
+        pass
+    tflm_worker.warm_up()
     yield
+    tflm_worker.shutdown()
 
 
 app = FastAPI(

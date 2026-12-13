@@ -36,3 +36,9 @@ GreenAI_Bench_UCI_HAR (1).ipynb
 
 # Local runtime cache for raw UCI downloads (pre-built har_test_samples.npz is tracked)
 backend/artifacts/raw_uci/
+
+# TFLite Micro C++ host build & fetched third-party sources (reproducible via tflm_host/scripts/)
+tflm_host/third_party/
+tflm_host/generated/
+tflm_host/build/
+*.exe

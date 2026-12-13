@@ -35,6 +35,12 @@ from services.preprocessing import (
     parse_uploaded_csv_bytes,
     preprocess_features,
 )
+from services.tflm_service import (
+    TflmSimulationError,
+    get_tflm_deployment_payload,
+    load_tflm_report,
+    tflm_worker,
+)
 
 router = APIRouter(prefix="/api", tags=["GreenAI Bench"])
 
@@ -86,6 +92,24 @@ class LocalBenchmarkRequest(BaseModel):
     warmup_iterations: int = Field(default=30, ge=5, le=200)
     measured_iterations: int = Field(default=150, ge=20, le=1000)
     rounds: int = Field(default=3, ge=1, le=7)
+
+
+class TflmInferRequest(BaseModel):
+    features: list[float] | None = Field(default=None)
+    sample_id: int | None = Field(default=None, ge=0)
+    already_standardized: bool = False
+
+    @field_validator("features")
+    @classmethod
+    def check_tflm_features(cls, value: list[float] | None) -> list[float] | None:
+        if value is not None and len(value) != NUM_FEATURES:
+            raise ValueError(f"Expected exactly {NUM_FEATURES} features, got {len(value)}.")
+        return value
+
+
+class TflmBenchmarkRequest(BaseModel):
+    warmup_runs: int = Field(default=100, ge=10, le=500)
+    iterations: int = Field(default=1000, ge=50, le=5000)
 
 
 def _resolve_single_input(
@@ -146,6 +170,7 @@ def health_check() -> dict[str, Any]:
             "benchmarking": _ok(load_batch_benchmarking),
             "streaming": _ok(load_streaming_inference),
             "evaluation": _ok(load_evaluation_suite),
+            "tflm_simulation": tflm_worker.is_executable_available(),
         },
     }
 
@@ -429,3 +454,104 @@ def run_local_benchmark_endpoint(request: LocalBenchmarkRequest) -> dict[str, An
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Benchmark failed: {exc}") from exc
+
+
+@router.get("/tflm/deployment")
+def get_tflm_deployment() -> dict[str, Any]:
+    try:
+        return get_tflm_deployment_payload()
+    except TflmSimulationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get("/tflm/operators")
+def get_tflm_operators() -> dict[str, Any]:
+    try:
+        report = load_tflm_report()
+        return {
+            "runtime": report["runtime"],
+            "model_specifications": report["model_specifications"],
+            "operator_compatibility": report["operator_compatibility"],
+        }
+    except TflmSimulationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get("/tflm/memory")
+def get_tflm_memory() -> dict[str, Any]:
+    try:
+        report = load_tflm_report()
+        return {
+            "model_binary_bytes": report["model_specifications"]["model_binary_bytes"],
+            "model_binary_kb": report["model_specifications"]["model_binary_kb"],
+            "memory_measurements": report["memory_measurements"],
+        }
+    except TflmSimulationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get("/tflm/validation")
+def get_tflm_validation() -> dict[str, Any]:
+    try:
+        report = load_tflm_report()
+        return {
+            "runtime": report["runtime"],
+            "validation": report["validation"],
+        }
+    except TflmSimulationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get("/tflm/benchmark")
+def get_tflm_saved_benchmark() -> dict[str, Any]:
+    try:
+        report = load_tflm_report()
+        return {
+            "runtime": report["runtime"],
+            "benchmark_statistics": report["benchmark_statistics"],
+        }
+    except TflmSimulationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.post("/tflm/infer")
+def run_tflm_inference(request: TflmInferRequest) -> dict[str, Any]:
+    try:
+        x_std, meta = _resolve_single_input(
+            request.features, request.sample_id, request.already_standardized
+        )
+        tflm_res = tflm_worker.infer_single(x_std[0])
+        py_bundle = model_registry.get("INT8")
+        py_res = predict_single(py_bundle, x_std).to_dict()
+        return {
+            "tflm_prediction": tflm_res,
+            "python_int8_reference": {
+                "predicted_index": py_res["predicted_index"],
+                "predicted_label": py_res["predicted_label"],
+                "confidence": py_res["confidence"],
+                "probabilities_by_class": py_res["probabilities_by_class"],
+                "end_to_end_ms": py_res["end_to_end_ms"],
+                "invoke_only_ms": py_res["invoke_only_ms"],
+            },
+            "agreement_with_python_int8": (
+                tflm_res["predicted_index"] == py_res["predicted_index"]
+            ),
+            "input_metadata": meta,
+        }
+    except DatasetError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except (PreprocessingError, InferenceError, ModelLoadError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except TflmSimulationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.post("/tflm/benchmark")
+def run_tflm_live_benchmark(request: TflmBenchmarkRequest) -> dict[str, Any]:
+    try:
+        return tflm_worker.run_host_benchmark(
+            warmup_runs=request.warmup_runs,
+            iterations=request.iterations,
+        )
+    except TflmSimulationError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
